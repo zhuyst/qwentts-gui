@@ -1,0 +1,24 @@
+# DashScope API Key（来自阿里云百炼平台）
+api_key = "your-api-key-here"
+
+# TTS 模型名称
+# HTTP 模式示例: "qwen3-tts-vc-2026-01-22"
+# WS 实时模式示例: "qwen3-tts-vc-realtime-2026-01-15"
+model = "qwen3-tts-vc-2026-01-22"
+
+# 音色名称
+voice = "your-voice-name-here"
+
+# 合成模式: "http" 或 "ws"（WebSocket 实时模式）
+mode = "http"
+
+# 默认语速倍率（UI 滑块会覆盖此值）
+# 1.0 = 正常速度，0.5 = 半速，2.0 = 两倍速
+speech_rate = 1.0
+
+# 默认音调倍率（UI 滑块会覆盖此值）
+# 1.0 = 正常音调，小于 1.0 降调，大于 1.0 升调
+pitch_rate = 1.0
+
+# ffmpeg 路径（HTTP 模式后处理用，仅在 speech_rate 或 pitch_rate 不为 1.0 时调用）
+ffmpeg_path = "./bin/ffmpeg.exe"

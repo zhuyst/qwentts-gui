@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="/style.css"/>
+    <title>巫女酱子千问TTS</title>
+</head>
+<body>
+<!-- Loading 蒙层 -->
+<div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loading-text">生成中...</div>
+</div>
+
+<div class="container">
+    <nav class="navbar">
+        <h1 class="navbar-title">巫女酱子千问TTS</h1>
+        <div id="voice-info" class="voice-info"></div>
+    </nav>
+
+    <div class="main-content">
+        <!-- 左侧：文本输入 -->
+        <div class="left-panel">
+            <div class="form-group fill">
+                <label class="form-label" for="text-input">输入文本：</label>
+                <textarea id="text-input" class="form-control textarea"
+                          placeholder="在此输入要转换为语音的文本..."></textarea>
+            </div>
+        </div>
+
+        <!-- 右侧：参数控制 -->
+        <div class="right-panel">
+            <div class="form-group">
+                <label class="form-label" for="rate">
+                    语速：<span id="rate-value">1.00</span>x
+                </label>
+                <input type="range" min="50" max="200" value="100" id="rate" class="form-range">
+                <div class="range-hints"><span>0.5x</span><span>1.0x</span><span>2.0x</span></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="pitch">
+                    音调：<span id="pitch-value">1.00</span>x
+                </label>
+                <input type="range" min="50" max="200" value="100" id="pitch" class="form-range">
+                <div class="range-hints"><span>0.5x</span><span>1.0x</span><span>2.0x</span></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="volume">
+                    音量：<span id="volume-value">100</span>%
+                </label>
+                <input type="range" min="0" max="200" value="100" id="volume" class="form-range">
+                <div class="range-hints"><span>0%</span><span>100%</span><span>200%</span></div>
+            </div>
+
+            <!-- 播放状态指示 -->
+            <div id="playback-status" class="playback-status hidden">
+                <div class="playback-icon">♪</div>
+                <span id="playback-text">播放中...</span>
+            </div>
+
+            <!-- 操作按钮区 -->
+            <div class="button-group">
+                <button type="button" id="generate" class="btn btn-primary">生成</button>
+                <button type="button" id="play" class="btn btn-play" disabled>播放</button>
+                <button type="button" id="stop" class="btn btn-stop" disabled>停止</button>
+                <button type="button" id="download" class="btn btn-success" disabled>下载</button>
+            </div>
+            <div class="checkbox-row">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="autoplay" checked>
+                    <span>生成后自动播放</span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
